@@ -13,6 +13,14 @@
 --     ターミナルから実行する場合: python3 tokkun.py --run W03-D4-R3
 
 -- ▼ ここに SQL を書く
+SELECT ra.product_id AS product_a, rb.product_id AS product_b, COUNT(*) AS cnt
+FROM reviews ra
+JOIN reviews rb 
+ON rb.customer_id = ra.customer_id
+AND ra.product_id < rb.product_id
+GROUP BY ra.product_id, rb.product_id
+ORDER BY cnt DESC, product_a, product_b
+LIMIT 5
 
 
 

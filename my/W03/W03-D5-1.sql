@@ -12,6 +12,10 @@
 
 -- ▼ ここに SQL を書く
 
+SELECT d.name AS department_name, COUNT(e.employee_id) AS cnt
+FROM departments d
+LEFT JOIN employees e ON e.department_id = d.department_id
+GROUP BY d.name, d.department_id
 
 
 -- ─── テーブル早見表 ───
