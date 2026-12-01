@@ -12,6 +12,11 @@
 --     ターミナルから実行する場合: python3 tokkun.py --run W03-D5-R2
 
 -- ▼ ここに SQL を書く
+SELECT COUNT(DISTINCT o.customer_id) AS cnt
+FROM orders o
+LEFT JOIN reviews r ON r.customer_id = o.customer_id
+WHERE status = 'completed'
+  AND r.review_id IS NULL
 
 
 

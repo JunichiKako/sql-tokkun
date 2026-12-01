@@ -20,7 +20,17 @@
 
 -- ▼ ここに SQL を書く
 
-
+SELECT COUNT(*) AS cnt
+FROM (
+  SELECT DISTINCT o.customer_id, oi.product_id
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  LEFT JOIN reviews r
+         ON r.customer_id = o.customer_id
+        AND r.product_id  = oi.product_id
+  WHERE o.status = 'completed'
+    AND r.review_id IS NULL
+) AS t
 
 -- ─── テーブル早見表 ───
 -- 読み方: テーブル名(列名, 列名, ...)。このDBにある全テーブルと全列を並べてある

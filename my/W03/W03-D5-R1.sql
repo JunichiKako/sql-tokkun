@@ -12,6 +12,11 @@
 
 -- ▼ ここに SQL を書く
 
+SELECT c.name AS category_name, COUNT(p.product_id) AS cnt
+FROM categories c
+LEFT JOIN products p ON p.category_id = c.category_id
+GROUP BY c.name, c.category_id
+
 
 
 -- ─── テーブル早見表 ───

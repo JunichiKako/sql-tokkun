@@ -12,6 +12,10 @@
 
 -- ▼ ここに SQL を書く
 
+SELECT e.name AS employee_name, em.name AS manager_name, eg.name AS grand_manager_name
+FROM employees e
+JOIN employees em ON em.employee_id = e.manager_id
+JOIN employees eg ON eg.employee_id = em.manager_id
 
 
 -- ─── テーブル早見表 ───

@@ -11,6 +11,12 @@
 --     ターミナルから実行する場合: python3 tokkun.py --run W03-D5-R3
 
 -- ▼ ここに SQL を書く
+SELECT p.name AS product_name, c.name AS category_name, cp.name AS parent_name, gc.name AS grand_parent_name
+FROM products p
+JOIN categories c ON c.category_id = p.category_id
+JOIN categories cp ON cp.category_id = c.parent_id
+JOIN categories gc ON gc.category_id = cp.parent_id
+
 
 
 
