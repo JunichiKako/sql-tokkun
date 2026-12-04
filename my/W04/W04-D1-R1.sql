@@ -11,6 +11,9 @@
 --     ターミナルから実行する場合: python3 tokkun.py --run W04-D1-R1
 
 -- ▼ ここに SQL を書く
+SELECT employee_id,name, salary
+FROM employees
+WHERE salary > (SELECT AVG(salary) FROM employees)
 
 
 

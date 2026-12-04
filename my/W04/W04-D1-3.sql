@@ -11,7 +11,8 @@
 --     ターミナルから実行する場合: python3 tokkun.py --run W04-D1-3
 
 -- ▼ ここに SQL を書く
-
+SELECT name, price, ROUND(price - (SELECT AVG(price) FROM products) ,1) AS diff_from_avg
+FROM products
 
 
 -- ─── テーブル早見表 ───
