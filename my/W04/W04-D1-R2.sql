@@ -13,6 +13,9 @@
 
 -- ▼ ここに SQL を書く
 
+SELECT department_id, name
+FROM departments
+WHERE department_id NOT IN (SELECT department_id FROM employees WHERE department_id IS NOT NULL)
 
 
 -- ─── テーブル早見表 ───

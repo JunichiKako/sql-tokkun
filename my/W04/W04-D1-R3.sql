@@ -11,6 +11,8 @@
 --     ターミナルから実行する場合: python3 tokkun.py --run W04-D1-R3
 
 -- ▼ ここに SQL を書く
+SELECT employee_id, name , salary, ROUND(salary * 100.0 / (SELECT MAX(salary) FROM employees),1) AS pct_of_max
+FROM employees
 
 
 
