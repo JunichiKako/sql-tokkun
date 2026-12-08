@@ -13,6 +13,9 @@
 
 -- ▼ ここに SQL を書く
 
+SELECT p.category_id, p.name, p.price
+FROM products p
+WHERE p.price = (SELECT MAX(p2.price) FROM products p2 WHERE p2.category_id = p.category_id)
 
 
 -- ─── テーブル早見表 ───

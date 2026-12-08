@@ -23,6 +23,16 @@
 
 -- ▼ ここに SQL を書く
 
+SELECT customer_id, name
+FROM customers c
+WHERE registered_at < '2025-01-01'
+  AND NOT EXISTS (
+    SELECT 1 FROM orders o
+    WHERE o.customer_id = c.customer_id
+    AND o.status = 'completed'
+    AND o.ordered_at > '2025-01-01'
+    AND o.ordered_at < '2026-01-01'
+  )
 
 
 -- ─── テーブル早見表 ───
