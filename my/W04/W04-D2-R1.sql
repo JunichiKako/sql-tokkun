@@ -12,6 +12,12 @@
 --     ターミナルから実行する場合: python3 tokkun.py --run W04-D2-R1
 
 -- ▼ ここに SQL を書く
+SELECT e.employee_id, e.name
+FROM employees e
+WHERE NOT EXISTS (
+  SELECT 1 FROM employees e2
+  WHERE e2.manager_id = e.employee_id
+)
 
 
 
