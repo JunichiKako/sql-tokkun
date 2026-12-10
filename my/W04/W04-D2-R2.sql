@@ -13,6 +13,10 @@
 
 -- ▼ ここに SQL を書く
 
+SELECT e.department_id, e.name, e.salary
+FROM employees e
+WHERE e.salary = (SELECT MIN(e2.salary) FROM employees e2 WHERE e2.department_id = e.department_id)
+
 
 
 -- ─── テーブル早見表 ───

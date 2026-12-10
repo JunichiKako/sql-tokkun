@@ -11,6 +11,9 @@
 --     ターミナルから実行する場合: python3 tokkun.py --run W04-D2-R3
 
 -- ▼ ここに SQL を書く
+SELECT r.product_id, r.review_id, r.rating, r.created_at
+FROM reviews r
+WHERE r.created_at = (SELECT MAX(r2.created_at) FROM reviews r2 WHERE r2.product_id = r.product_id)
 
 
 
