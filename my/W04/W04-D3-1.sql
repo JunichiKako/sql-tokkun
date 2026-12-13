@@ -21,6 +21,14 @@
 
 -- ▼ ここに SQL を書く
 
+SELECT ROUND(AVG(t.total)) AS avg_total
+FROM (
+SELECT o.customer_id,SUM(oi.quantity * oi.unit_price) AS total
+FROM orders o
+JOIN order_items oi ON oi.order_id = o.order_id
+WHERE o.status = 'completed'
+GROUP BY o.customer_id
+) AS t
 
 
 -- ─── テーブル早見表 ───
