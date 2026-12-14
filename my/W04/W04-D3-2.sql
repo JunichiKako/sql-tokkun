@@ -13,6 +13,23 @@
 
 -- ▼ ここに SQL を書く
 
+SELECT p.product_id, p.name,
+       COALESCE(s.total_qty, 0) AS total_qty,
+       rv.avg_rating
+FROM products p
+LEFT JOIN (
+  SELECT oi.product_id, SUM(oi.quantity) AS total_qty
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status = 'completed'
+  GROUP BY oi.product_id
+) AS s ON s.product_id = p.product_id
+LEFT JOIN (
+  SELECT r.product_id, ROUND(AVG(r.rating), 2) AS avg_rating
+  FROM reviews r
+  GROUP BY r.product_id
+) AS rv ON rv.product_id = p.product_id
+
 
 
 -- ─── テーブル早見表 ───
