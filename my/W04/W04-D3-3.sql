@@ -14,6 +14,24 @@
 
 -- ▼ ここに SQL を書く
 
+/*
+内側：注文ごとに金額を合計する（1注文 = 1行）
+外側：月ごとにまとめて、SUM で売上合計、MAX で最大の1注文
+*/
+
+SELECT t.ym, 
+       SUM(t.order_total) AS sales,
+       MAX(t.order_total) AS max_order_total
+FROM (
+  SELECT o.order_id,strftime('%Y-%m',o.ordered_at) AS ym,SUM(oi.quantity * oi.unit_price) AS order_total
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status = 'completed'
+  GROUP BY o.order_id
+) AS t
+GROUP BY t.ym
+ORDER BY t.ym
+
 
 
 -- ─── テーブル早見表 ───
