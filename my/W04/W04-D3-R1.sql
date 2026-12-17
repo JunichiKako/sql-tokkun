@@ -12,6 +12,24 @@
 
 -- ▼ ここに SQL を書く
 
+/*
+内側は2025年ないで絞って、statusもcompleted
+注文の１件ごとはidでGROUP BYする
+
+外側はそれをAVGでだしROUNDする
+*/
+
+SELECT ROUND(AVG(t.order_amount))
+FROM(
+  SELECT o.order_id, SUM(oi.quantity * oi.unit_price) AS order_amount
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE status = 'completed'
+        AND o.ordered_at < '2026-01-01'
+        AND o.ordered_at >= '2025-01-01'
+  GROUP BY o.order_id
+) AS t
+
 
 
 -- ─── テーブル早見表 ───
