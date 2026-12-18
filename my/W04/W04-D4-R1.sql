@@ -13,6 +13,15 @@
 
 -- ▼ ここに SQL を書く
 
+SELECT 'released' AS event_type, released_on AS event_at
+FROM products
+WHERE product_id = 2
+UNION ALL
+SELECT 'reviewed', created_at
+FROM reviews
+WHERE product_id = 2
+ORDER BY event_at
+
 
 
 -- ─── テーブル早見表 ───
