@@ -19,6 +19,18 @@
 
 -- ▼ ここに SQL を書く
 
+SELECT customer_id
+FROM orders
+WHERE status = 'completed'
+      AND ordered_at < '2026-01-01'
+      AND ordered_at >= '2025-01-01'
+INTERSECT
+SELECT customer_id
+FROM orders
+WHERE status = 'completed'
+      AND ordered_at < '2025-01-01'
+      AND ordered_at >= '2024-01-01'
+
 
 
 -- ─── テーブル早見表 ───
