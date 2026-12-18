@@ -22,7 +22,14 @@
 
 -- ▼ ここに SQL を書く
 
-
+SELECT 'registered' AS event_type, registered_at AS event_at
+FROM customers 
+WHERE customer_id = 1
+UNION ALL 
+SELECT 'ordered',ordered_at 
+FROM orders
+WHERE customer_id = 1
+ORDER BY event_at
 
 -- ─── テーブル早見表 ───
 -- 読み方: テーブル名(列名, 列名, ...)。このDBにある全テーブルと全列を並べてある
