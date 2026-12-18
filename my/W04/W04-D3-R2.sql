@@ -13,7 +13,27 @@
 
 -- ▼ ここに SQL を書く
 
+/*
+customersテーブルからordersと繋いでcompletedとorder_idgがなければ0と判断
+あとはreviewsに繋ぎ件数も内側で出す
 
+*/
+
+SELECT c.customer_id, c.name,
+       COALESCE(o.order_cnt, 0) AS order_cnt,
+       COALESCE(r.review_cnt, 0) AS review_cnt
+FROM customers c
+LEFT JOIN (
+  SELECT customer_id, COUNT(*) AS order_cnt
+  FROM orders
+  WHERE status = 'completed'
+  GROUP BY customer_id
+) AS o ON o.customer_id = c.customer_id
+LEFT JOIN (
+  SELECT customer_id, COUNT(*) AS review_cnt
+  FROM reviews
+  GROUP BY customer_id
+) AS r ON r.customer_id = c.customer_id
 
 -- ─── テーブル早見表 ───
 -- 読み方: テーブル名(列名, 列名, ...)。このDBにある全テーブルと全列を並べてある
