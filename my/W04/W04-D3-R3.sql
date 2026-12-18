@@ -14,6 +14,30 @@
 
 -- ▼ ここに SQL を書く
 
+/*
+
+内側でordersからcompletedとcountで注文の件数、売り上げ合計はoiと繋いで計算
+
+
+外側ではその中でMAXで一番大きい注文の金額を取り出す
+ORDER BYで大きいもの順にする
+支払い方法でまとめる
+*/
+
+SELECT t.payment_method,
+       COUNT(t.order_id) AS orders,
+       SUM(t.total) AS sales,
+       MAX(t.total) AS max_order_total
+FROM(
+  SELECT o.order_id, o.payment_method, SUM(oi.quantity * oi.unit_price) AS total
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status = 'completed'
+  GROUP BY o.order_id
+) AS t
+GROUP BY t.payment_method
+ORDER BY sales DESC
+
 
 
 -- ─── テーブル早見表 ───
