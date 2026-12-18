@@ -12,7 +12,12 @@
 
 -- ▼ ここに SQL を書く
 
-
+SELECT customer_id
+FROM reviews
+INTERSECT
+SELECT customer_id
+FROM access_logs
+WHERE customer_id IS NOT NULL
 
 -- ─── テーブル早見表 ───
 -- 読み方: テーブル名(列名, 列名, ...)。このDBにある全テーブルと全列を並べてある
