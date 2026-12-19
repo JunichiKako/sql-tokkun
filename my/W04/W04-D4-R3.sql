@@ -13,7 +13,14 @@
 
 -- ▼ ここに SQL を書く
 
-
+SELECT customer_id
+FROM access_logs
+WHERE customer_id IS NOT NULL                   
+EXCEPT
+SELECT customer_id
+FROM orders
+WHERE ordered_at >= '2025-10-01'
+      AND ordered_at < '2026-01-01'
 
 -- ─── テーブル早見表 ───
 -- 読み方: テーブル名(列名, 列名, ...)。このDBにある全テーブルと全列を並べてある
