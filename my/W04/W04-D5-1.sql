@@ -12,6 +12,11 @@
 
 -- ▼ ここに SQL を書く
 
+SELECT product_id, ROUND(AVG(rating), 2) AS avg_rating
+FROM reviews
+GROUP BY product_id
+HAVING AVG(rating) > (SELECT AVG(rating) FROM reviews)
+
 
 
 -- ─── テーブル早見表 ───
