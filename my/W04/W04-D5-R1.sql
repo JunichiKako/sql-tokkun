@@ -12,6 +12,18 @@
 
 -- ▼ ここに SQL を書く
 
+/*
+employeesで平均年収　部署もこのテーブルにある
+
+whereの中でサブクエリかな
+*/
+
+SELECT department_id, ROUND(AVG(salary)) AS avg_salary
+FROM employees 
+WHERE department_id IS NOT NULL
+GROUP BY department_id
+HAVING AVG(salary) > (SELECT AVG(salary) FROM employees)
+
 
 
 -- ─── テーブル早見表 ───
