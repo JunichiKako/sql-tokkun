@@ -11,7 +11,13 @@
 --     ターミナルから実行する場合: python3 tokkun.py --run W04-D5-R2
 
 -- ▼ ここに SQL を書く
-
+SELECT p.product_id, p.name, p.category_id, p.price
+FROM products p
+WHERE p.price > (
+  SELECT AVG(p2.price)
+  FROM products p2
+  WHERE p2.category_id = p.category_id 
+)
 
 
 -- ─── テーブル早見表 ───
