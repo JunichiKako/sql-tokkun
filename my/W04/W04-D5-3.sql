@@ -12,8 +12,19 @@
 --     ターミナルから実行する場合: python3 tokkun.py --run W04-D5-3
 
 -- ▼ ここに SQL を書く
+/*
+ordersテーブル、,products、order_items
 
+*/
 
+SELECT o.customer_id
+FROM orders o
+JOIN order_items oi ON oi.order_id = o.order_id
+JOIN products p ON p.product_id = oi.product_id
+WHERE o.status = 'completed'
+      AND p.category_id = 8
+GROUP BY o.customer_id
+HAVING COUNT(DISTINCT oi.product_id) = (SELECT COUNT(*) FROM products WHERE category_id = 8)
 
 -- ─── テーブル早見表 ───
 -- 読み方: テーブル名(列名, 列名, ...)。このDBにある全テーブルと全列を並べてある
