@@ -12,6 +12,9 @@
 
 -- ▼ ここに SQL を書く
 
+SELECT customer_id, substr(name,1, instr(name, ' ') -1 ) AS last_name,
+       substr(name,instr(name, ' ') + 1) AS first_name
+FROM customers
 
 
 -- ─── テーブル早見表 ───
