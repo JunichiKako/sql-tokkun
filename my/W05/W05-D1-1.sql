@@ -21,7 +21,14 @@
 
 -- ▼ ここに SQL を書く
 
+/*
+customers 
+*/
 
+SELECT lower(substr(email,instr(email,'@') + 1)) AS domain, COUNT(customer_id) AS cnt
+FROM customers
+WHERE email IS NOT NULL
+GROUP BY domain
 
 -- ─── テーブル早見表 ───
 -- 読み方: テーブル名(列名, 列名, ...)。このDBにある全テーブルと全列を並べてある
