@@ -17,6 +17,14 @@
 
 -- ▼ ここに SQL を書く
 
+/*
+
+*/
+
+SELECT p.product_id, p.name || '（' || c.name || '）' AS label
+FROM products p
+JOIN categories c ON c.category_id = p.category_id
+
 
 
 -- ─── テーブル早見表 ───
