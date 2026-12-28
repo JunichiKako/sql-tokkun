@@ -18,6 +18,10 @@
 
 -- ▼ ここに SQL を書く
 
+SELECT product_id, name, length(name) AS name_length
+FROM products
+ORDER BY name_length DESC, product_id
+LIMIT 5
 
 
 -- ─── テーブル早見表 ───
