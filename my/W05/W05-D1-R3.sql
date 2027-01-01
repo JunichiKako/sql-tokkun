@@ -13,7 +13,9 @@
 
 -- ▼ ここに SQL を書く
 
-
+SELECT customer_id, lower(substr(email,1, instr(email,'@') -1 )) AS local_part
+FROM customers
+WHERE lower(substr(email, instr(email,'@') + 1)) = 'example.com'
 
 -- ─── テーブル早見表 ───
 -- 読み方: テーブル名(列名, 列名, ...)。このDBにある全テーブルと全列を並べてある
