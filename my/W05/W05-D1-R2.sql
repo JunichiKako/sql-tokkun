@@ -12,7 +12,9 @@
 
 -- ▼ ここに SQL を書く
 
-
+SELECT employee_id, substr(name, 1, instr(name, ' ') -1) AS last_name,
+       substr(name, instr(name, ' ') +1) AS first_name
+FROM employees
 
 -- ─── テーブル早見表 ───
 -- 読み方: テーブル名(列名, 列名, ...)。このDBにある全テーブルと全列を並べてある
