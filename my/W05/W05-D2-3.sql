@@ -18,6 +18,14 @@
 
 -- ▼ ここに SQL を書く
 
+SELECT ROUND(AVG(julianday(f.first_order_at) - julianday(c.registered_at)), 1) AS avg_days
+FROM customers c
+JOIN(
+  SELECT customer_id, MIN(ordered_at) AS first_order_at
+  FROM orders
+  GROUP BY customer_id
+) AS f ON f.customer_id = c.customer_id
+
 
 
 -- ─── テーブル早見表 ───
