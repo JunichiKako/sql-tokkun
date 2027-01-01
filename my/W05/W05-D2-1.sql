@@ -13,7 +13,10 @@
 
 -- ▼ ここに SQL を書く
 
-
+SELECT CAST(strftime('%H', ordered_at) AS INTEGER) AS hour, COUNT(*) AS cnt
+FROM orders 
+GROUP BY hour
+ORDER BY hour 
 
 -- ─── テーブル早見表 ───
 -- 読み方: テーブル名(列名, 列名, ...)。このDBにある全テーブルと全列を並べてある
