@@ -20,7 +20,9 @@
 
 -- ▼ ここに SQL を書く
 
-
+SELECT customer_id, name, (20260101 - CAST(strftime('%Y%m%d', birth_date) AS INTEGER)) / 10000 AS age
+FROM customers
+WHERE birth_date IS NOT NULL
 
 -- ─── テーブル早見表 ───
 -- 読み方: テーブル名(列名, 列名, ...)。このDBにある全テーブルと全列を並べてある
